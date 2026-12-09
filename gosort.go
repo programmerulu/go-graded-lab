@@ -20,7 +20,6 @@ const (
 // AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
 // olmani istiyorum. Adim adim beni yonlendir ve bu
 // projeyi bitirelim."
-// Link: CONVERSATION_URL
 // ChatGPT assisted with the implementation of ChunkCount.
 func ChunkCount(n int) int {
 	if n <= 16 {
@@ -32,9 +31,31 @@ func ChunkCount(n int) int {
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
+// AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
+// olmani istiyorum. Adim adim beni yonlendir ve bu
+// projeyi bitirelim."
+// ChatGPT assisted with the implementation of SplitChunks.
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
+	chunks := make([][]int, k)
+
+	baseSize := len(nums) / k
+	remainder := len(nums) % k
+
+	start := 0
+
+	for i := 0; i < k; i++ {
+		size := baseSize
+
+		if i < remainder {
+			size++
+		}
+
+		end := start + size
+		chunks[i] = nums[start:end]
+		start = end
+	}
+
+	return chunks
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
