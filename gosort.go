@@ -85,9 +85,30 @@ func MergeTwo(a, b []int) []int {
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
+// AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
+// olmani istiyorum. Adim adim beni yonlendir ve bu
+// projeyi bitirelim."
+// ChatGPT assisted with the pairwise implementation of MergeAll.
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	if len(chunks) == 0 {
+		return []int{}
+	}
+
+	for len(chunks) > 1 {
+		merged := make([][]int, 0, (len(chunks)+1)/2)
+
+		for i := 0; i < len(chunks); i += 2 {
+			if i+1 < len(chunks) {
+				merged = append(merged, MergeTwo(chunks[i], chunks[i+1]))
+			} else {
+				merged = append(merged, chunks[i])
+			}
+		}
+
+		chunks = merged
+	}
+
+	return chunks[0]
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
