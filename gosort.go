@@ -138,9 +138,22 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
+// AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
+// olmani istiyorum. Adim adim beni yonlendir ve bu
+// projeyi bitirelim."
+// ChatGPT assisted with combining the sorting functions
+// and preserving the original input slice.
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+	numsCopy := make([]int, len(nums))
+	copy(numsCopy, nums)
+
+	k := ChunkCount(len(numsCopy))
+
+	chunks := SplitChunks(numsCopy, k)
+
+	SortChunks(chunks, SortChunk)
+
+	return MergeAll(chunks)
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
