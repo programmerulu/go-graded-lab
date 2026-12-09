@@ -1,5 +1,5 @@
 // EMRECAN ULU 251ADB247
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Resources used: RTU Graded Lab instructions; ChatGPT (https://chatgpt.com/share/6b198161-38f8-83eb-9630-b25dd7a4a8d8)
 
 package main
 
@@ -26,6 +26,7 @@ const (
 // AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
 // olmani istiyorum. Adim adim beni yonlendir ve bu
 // projeyi bitirelim."
+// Link: https://chatgpt.com/share/6b198161-38f8-83eb-9630-b25dd7a4a8d8
 // ChatGPT assisted with the implementation of ChunkCount.
 func ChunkCount(n int) int {
 	if n <= 16 {
@@ -40,6 +41,7 @@ func ChunkCount(n int) int {
 // AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
 // olmani istiyorum. Adim adim beni yonlendir ve bu
 // projeyi bitirelim."
+// Link: https://chatgpt.com/share/6b198161-38f8-83eb-9630-b25dd7a4a8d8
 // ChatGPT assisted with the implementation of SplitChunks.
 func SplitChunks(nums []int, k int) [][]int {
 	chunks := make([][]int, k)
@@ -68,6 +70,7 @@ func SplitChunks(nums []int, k int) [][]int {
 // AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
 // olmani istiyorum. Adim adim beni yonlendir ve bu
 // projeyi bitirelim."
+// Link: https://chatgpt.com/share/6b198161-38f8-83eb-9630-b25dd7a4a8d8
 // ChatGPT assisted with the implementation of MergeTwo.
 func MergeTwo(a, b []int) []int {
 	result := make([]int, 0, len(a)+len(b))
@@ -94,6 +97,7 @@ func MergeTwo(a, b []int) []int {
 // AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
 // olmani istiyorum. Adim adim beni yonlendir ve bu
 // projeyi bitirelim."
+// Link: https://chatgpt.com/share/6b198161-38f8-83eb-9630-b25dd7a4a8d8
 // ChatGPT assisted with the pairwise implementation of MergeAll.
 func MergeAll(chunks [][]int) []int {
 	if len(chunks) == 0 {
@@ -122,6 +126,7 @@ func MergeAll(chunks [][]int) []int {
 // AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
 // olmani istiyorum. Adim adim beni yonlendir ve bu
 // projeyi bitirelim."
+// Link: https://chatgpt.com/share/6b198161-38f8-83eb-9630-b25dd7a4a8d8
 // ChatGPT assisted with the WaitGroup and goroutine implementation.
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
@@ -144,6 +149,7 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
 // olmani istiyorum. Adim adim beni yonlendir ve bu
 // projeyi bitirelim."
+// Link: https://chatgpt.com/share/6b198161-38f8-83eb-9630-b25dd7a4a8d8
 // ChatGPT assisted with combining the sorting functions
 // and preserving the original input slice.
 func ConcurrentSort(nums []int) []int {
@@ -164,6 +170,7 @@ func ConcurrentSort(nums []int) []int {
 // AI (ChatGPT): prompt "Bu odevi yapmamda yardimci
 // olmani istiyorum. Adim adim beni yonlendir ve bu
 // projeyi bitirelim."
+// Link: https://chatgpt.com/share/6b198161-38f8-83eb-9630-b25dd7a4a8d8
 // ChatGPT assisted with integer parsing and error handling.
 func ParseNumbers(text string) ([]int, error) {
 	numbers := make([]int, 0)
